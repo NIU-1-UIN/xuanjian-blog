@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>玄鉴仙族博客 - 测试页面</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .status {
+            background: #f0f8ff;
+            border: 1px solid #4a90e2;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .success {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        .btn {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px 5px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏔️ 玄鉴仙族博客</h1>
+        
+        <div class="status success">
+            <h3>✅ 项目文件检查完成</h3>
+            <p>Next.js项目文件已成功创建，包括：</p>
+            <ul>
+                <li>✅ package.json - 项目配置</li>
+                <li>✅ src/app/ - Next.js App Router</li>
+                <li>✅ src/components/ - React组件</li>
+                <li>✅ src/lib/ - 工具库和Firebase服务</li>
+                <li>✅ tailwind.config.ts - 样式配置</li>
+                <li>✅ tsconfig.json - TypeScript配置</li>
+            </ul>
+        </div>
+
+        <div class="status">
+            <h3>🚀 启动说明</h3>
+            <p>由于PowerShell执行策略限制，请使用以下方法启动项目：</p>
+            <ol>
+                <li><strong>方法1：</strong> 双击运行 <code>run-dev.ps1</code> 文件</li>
+                <li><strong>方法2：</strong> 在PowerShell中运行：<br>
+                    <code>powershell -ExecutionPolicy Bypass -File "run-dev.ps1"</code>
+                </li>
+                <li><strong>方法3：</strong> 手动运行：<br>
+                    <code>npx next dev</code>
+                </li>
+            </ol>
+        </div>
+
+        <div class="status">
+            <h3>📚 项目功能</h3>
+            <ul>
+                <li>📖 章节管理系统</li>
+                <li>👥 角色展示系统</li>
+                <li>🌍 世界观管理</li>
+                <li>💬 评论互动系统</li>
+                <li>⚙️ 管理后台</li>
+                <li>📱 响应式设计</li>
+            </ul>
+        </div>
+
+        <div class="status">
+            <h3>🔧 技术栈</h3>
+            <ul>
+                <li>Next.js 14 (App Router)</li>
+                <li>TypeScript</li>
+                <li>Tailwind CSS</li>
+                <li>Firebase (Firestore + Auth + Storage)</li>
+                <li>Lucide React 图标</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="#" class="btn" onclick="alert('请先启动开发服务器！')">启动项目</a>
+            <a href="README.md" class="btn">查看文档</a>
+        </div>
+    </div>
+
+    <script>
+        // 检查开发服务器是否运行
+        function checkServer() {
+            fetch('http://localhost:3000')
+                .then(response => {
+                    if (response.ok) {
+                        alert('✅ 开发服务器已启动！\n\n请访问：http://localhost:3000');
+                        window.open('http://localhost:3000', '_blank');
+                    }
+                })
+                .catch(error => {
+                    console.log('服务器未启动');
+                });
+        }
+
+        // 每5秒检查一次服务器状态
+        setInterval(checkServer, 5000);
+    </script>
+</body>
+</html>
+
